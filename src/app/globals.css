@@ -1,0 +1,215 @@
+/* ==================================================================
+   globals.css — the design system of Apex in one file.
+   1. Tokens (colors) .......... :root
+   2. Tailwind color/font map .. @theme inline
+   3. Type scale ............... @theme
+   4. Base styles .............. @layer base
+   5. Custom utilities ......... @utility
+   Values are measured from the Figma file. See docs/styling-and-tokens.md
+   ================================================================== */
+
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   1. Tokens. Names follow shadcn/ui, so its components work as-is.
+   ------------------------------------------------------------------ */
+:root {
+  /* surfaces */
+  --background: #08090a; /* the page */
+  --foreground: #f7f8f8;
+  --card: #111214; /* panels, chat window */
+  --card-foreground: #f7f8f8;
+  --popover: #111214;
+  --popover-foreground: #f7f8f8;
+  --muted: #1c1d21; /* chat bubble, hover fills */
+  --muted-foreground: #8a8f98; /* secondary text */
+  --secondary: #1c1d21;
+  --secondary-foreground: #f7f8f8;
+  --accent: #1c1d21;
+  --accent-foreground: #f7f8f8;
+  --surface-sunken: #0b0c0d; /* darker than the page: inputs, the final CTA box */
+
+  /* brand */
+  --primary: #6a5cf5; /* buttons */
+  --primary-foreground: #ffffff;
+  --brand: #7468ff; /* accents: diamonds, squares, charts */
+  --brand-soft: #b3abff; /* "With Apex" labels, active step number */
+  --brand-foreground: #c9c4ff; /* text on brand-tinted surfaces (hero badge) */
+  --gradient-from: #9b6bff; /* hero headline: from → via (45%) → to */
+  --gradient-via: #7468ff;
+  --gradient-to: #5a80ff;
+
+  /* status & charts */
+  --destructive: #f87171; /* drops, negative numbers */
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+  --chart-new: #38bdf8; /* "new customers" in charts */
+
+  /* text */
+  --foreground-secondary: #e4e6e8; /* readable body text inside cards */
+  --foreground-nav: #a9adb4; /* nav links, chips */
+  --foreground-subtle: #5d626b; /* big decorative numbers (01, 02…), inactive marks */
+
+  /* lines: --border is the default (8%); --line is solid white so any opacity works:
+     border-line/6, border-line/10, bg-line/2 … */
+  --border: rgb(247 248 248 / 0.08);
+  --line: #f7f8f8;
+  --input: rgb(247 248 248 / 0.1);
+  --ring: #7468ff;
+
+  --radius: 0.625rem; /* 10px — buttons, inputs */
+}
+
+/* ------------------------------------------------------------------
+   2. Map tokens to Tailwind: bg-card, text-muted-foreground, border-line/10 …
+   ------------------------------------------------------------------ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-nav: var(--foreground-nav);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-gradient-from: var(--gradient-from);
+  --color-gradient-via: var(--gradient-via);
+  --color-gradient-to: var(--gradient-to);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-chart-new: var(--chart-new);
+  --color-border: var(--border);
+  --color-line: var(--line);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Latin text uses Barlow; Arabic letters fall through to Noto Sans Arabic */
+  --font-sans: var(--font-barlow), var(--font-noto-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-noto-arabic), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   3. Type scale (Figma text styles). Use: text-h2, text-body-lg, text-meta …
+      Remember to add new names to src/lib/utils.ts (cn) too.
+   ------------------------------------------------------------------ */
+@theme {
+  /* display — Barlow Condensed */
+  --text-hero: 7rem; /* 112px */
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: -0.0116em;
+  --text-hero-mobile: 2.875rem; /* 46px */
+  --text-hero-mobile--line-height: 1.087;
+  --text-hero-mobile--letter-spacing: -0.013em;
+
+  --text-cta: 5.9375rem; /* 95px */
+  --text-cta--line-height: 1.1;
+  --text-cta--letter-spacing: -0.0116em;
+  --text-cta-mobile: 2.75rem; /* 44px */
+  --text-cta-mobile--line-height: 1.09;
+  --text-cta-mobile--letter-spacing: -0.013em;
+
+  --text-h2: 4.8625rem; /* 77.8px — section titles */
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.0116em;
+  --text-h2-compact: 4.5rem; /* 72px — title next to the chat panel */
+  --text-h2-compact--line-height: 1;
+  --text-h2-compact--letter-spacing: -0.0125em;
+  --text-h2-mobile: 2.5rem; /* 40px */
+  --text-h2-mobile--line-height: 1.05;
+  --text-h2-mobile--letter-spacing: -0.0125em;
+
+  --text-number: 2.75rem; /* 44px — 01 / 02 / 03 and "$132,000" */
+  --text-number--line-height: 1.2;
+  --text-number--letter-spacing: -0.02em;
+
+  /* text — Barlow */
+  --text-title-lg: 1.5rem; /* 24px */
+  --text-title-lg--line-height: 1.2;
+  --text-title: 1.375rem; /* 22px — card titles */
+  --text-title--line-height: 1.2;
+
+  --text-body-xl: 1.25rem; /* 20px */
+  --text-body-xl--line-height: 1.6;
+  --text-body-lg: 1.125rem; /* 18px — section intros */
+  --text-body-lg--line-height: 1.6;
+  --text-body-md: 1.0625rem; /* 17px */
+  --text-body-md--line-height: 1.6;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.6;
+
+  --text-ui: 0.9375rem; /* 15px — nav links, suggestions */
+  --text-ui--line-height: 1.2;
+  --text-meta: 0.8125rem; /* 13px — notes, legends */
+  --text-meta--line-height: 1.2;
+  --text-caption: 0.75rem; /* 12px — chart labels, card labels */
+  --text-caption--line-height: 1.2;
+
+  --text-label: 0.8125rem; /* 13px uppercase labels (eyebrows) */
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.14em;
+}
+
+/* ------------------------------------------------------------------
+   4. Base styles
+   ------------------------------------------------------------------ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* sticky header height */
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 40%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------
+   5. Custom utilities
+   ------------------------------------------------------------------ */
+
+/* Soft purple glow behind the hero headline (Figma: radial gradient, 1600×1300) */
+@utility bg-hero-glow {
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--brand) 15%, transparent),
+    color-mix(in oklab, var(--gradient-to) 6%, transparent) 45%,
+    color-mix(in oklab, var(--gradient-to) 2%, transparent) 70%,
+    transparent
+  );
+}
+
+/* Glow rising from the bottom of the final CTA box */
+@utility bg-cta-glow {
+  background-image: radial-gradient(
+    60% 55% at 50% 100%,
+    color-mix(in oklab, var(--brand) 28%, transparent),
+    color-mix(in oklab, var(--gradient-to) 8%, transparent) 45%,
+    transparent 75%
+  );
+}

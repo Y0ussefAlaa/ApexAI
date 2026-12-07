@@ -1,0 +1,287 @@
+{
+  "Metadata": {
+    "title": "Apex — Your AI business agent",
+    "description": "Apex is your AI business agent. Connect your sales, inventory, and payments, then ask anything in English or Arabic to see what changed, why, and what to do next."
+  },
+  "Common": {
+    "getStarted": "Get Started",
+    "signIn": "Sign In",
+    "watchDemo": "Watch Demo",
+    "sampleData": "Sample data"
+  },
+  "Nav": {
+    "primary": "Main",
+    "home": "Apex home",
+    "skipToContent": "Skip to content",
+    "howItWorks": "How It Works",
+    "aiAgent": "AI Agent",
+    "features": "Features",
+    "faq": "FAQ",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "en": "EN",
+    "ar": "AR",
+    "names": {
+      "en": "English",
+      "ar": "العربية"
+    }
+  },
+  "Sources": {
+    "excel": "Excel",
+    "csv": "CSV files",
+    "sheets": "Google Sheets"
+  },
+  "Demo": {
+    "products": {
+      "a": "Product A",
+      "b": "Product B",
+      "c": "Product C"
+    }
+  },
+  "Hero": {
+    "badge": "AI business agent",
+    "badgeLanguages": "English & العربية",
+    "titleLine1": "Turn Business Data",
+    "titleLine2": "Into Better Decisions.",
+    "subtitle": "Apex is your AI business agent. Connect your sales, inventory, and payments, then ask anything in English or Arabic to see what changed, why, and what to do next."
+  },
+  "Walkthrough": {
+    "eyebrow": "Product walkthrough",
+    "videoLabel": "Apex intro video",
+    "comingSoon": "Intro video coming soon",
+    "loadError": "The video couldn’t be played. Please try again later."
+  },
+  "DataSources": {
+    "label": "Works with the data you already have",
+    "more": "More sources soon"
+  },
+  "Problem": {
+    "eyebrow": "The problem",
+    "title": "Plenty of Numbers.",
+    "titleMuted": "Not Enough Answers.",
+    "intro": "Sales live in one tool, stock in another, payments in a third. You can see the numbers, but not what they mean or what to do next.",
+    "withApex": "With Apex",
+    "items": {
+      "scattered": {
+        "title": "Scattered Data",
+        "body": "Business information lives across multiple tools and platforms.",
+        "tools": {
+          "sales": "Sales",
+          "inventory": "Inventory",
+          "payments": "Payments",
+          "spreadsheets": "Spreadsheets",
+          "marketing": "Marketing",
+          "support": "Support"
+        },
+        "solution": "All your data in one workspace"
+      },
+      "unclear": {
+        "title": "Unclear Performance",
+        "body": "Numbers alone don’t explain what is happening or why.",
+        "question": "<negative>{change}</negative> — but why?",
+        "solution": "The drivers behind every number, explained"
+      },
+      "uncertain": {
+        "title": "Uncertain Next Steps",
+        "body": "Business owners struggle to turn information into confident decisions.",
+        "questions": {
+          "reorder": "Reorder more stock?",
+          "promotion": "Run a promotion?",
+          "pricing": "Change pricing?"
+        },
+        "solution": "Clear next steps, backed by your data"
+      }
+    }
+  },
+  "HowItWorks": {
+    "eyebrow": "How Apex works",
+    "title": "From Spreadsheets to Next Steps.",
+    "intro": "Connect your data once. Apex keeps it up to date, explains what is changing, and points you to your next step.",
+    "steps": {
+      "connect": {
+        "title": "Connect Your Data",
+        "body": "Bring your business information into one workspace.",
+        "cardLabel": "Sources",
+        "cardValue": "{count} connected",
+        "cardNote": "Sales · Inventory · Payments · Sheets"
+      },
+      "understand": {
+        "title": "Understand Your Business",
+        "body": "Get a clearer picture of your business performance.",
+        "cardLabel": "Revenue, {month}",
+        "cardNote": "{change} vs {month}"
+      },
+      "discover": {
+        "title": "Discover Insights",
+        "body": "Identify trends, patterns, and opportunities.",
+        "cardLabel": "Biggest driver",
+        "cardNote": "{share} of the decline"
+      },
+      "act": {
+        "title": "Take Action",
+        "body": "Explore recommendations and make informed decisions.",
+        "cardLabel": "Suggested next step",
+        "cardValue": "Win back {product} buyers",
+        "cardNote": "{count, plural, one {{count} regular stopped ordering} other {{count} regulars stopped ordering}}"
+      }
+    }
+  },
+  "AskApex": {
+    "eyebrow": "Your AI business agent",
+    "title": "Ask Anything. Get Answers You Can Act On.",
+    "intro": "Ask in plain language. Apex answers with numbers from your own data, shows what is behind them, and suggests what to look at next.",
+    "panelTitle": "Ask Apex",
+    "panelLabel": "Example conversation with Apex",
+    "question": "Why did our revenue decrease this month?",
+    "answer": "Revenue decreased by {change} compared to the previous month. The largest change came from a decline in sales from {product}. Customer orders also decreased during the last two weeks.",
+    "revenue": "Revenue",
+    "comparedTo": "vs {value}",
+    "declineShare": "{share} of the decline",
+    "weeklyOrders": "Weekly orders",
+    "followUpsLabel": "Suggested follow-ups",
+    "followUps": {
+      "stoppedBuying": "Which customers stopped buying {product}?",
+      "seasonal": "Is this decline seasonal?",
+      "recover": "What could help recover sales?"
+    },
+    "inputPlaceholder": "Ask about your business…"
+  },
+  "Discover": {
+    "eyebrow": "What you can discover",
+    "title": "See What’s Really Moving Your Sales.",
+    "intro": "Apex watches your revenue, products, and customers, and flags what needs your attention before it turns into a problem.",
+    "revenue": {
+      "title": "Revenue Trends",
+      "body": "Understand how revenue changes over time.",
+      "compare": "{current} vs {previous}",
+      "chartLabel": "Monthly revenue"
+    },
+    "sales": {
+      "title": "Sales Performance",
+      "body": "See which products drove {month}’s change.",
+      "row": "{product} · {revenue}"
+    },
+    "customers": {
+      "title": "Customer Behavior",
+      "body": "Identify changes in customer activity.",
+      "week": "Week {week}",
+      "returning": "Returning",
+      "new": "New"
+    },
+    "opportunities": {
+      "title": "Business Opportunities",
+      "body": "Uncover areas that may need attention or improvement.",
+      "refunds": "{product} sales are down {change} while refunds are rising.",
+      "weekend": "Weekend orders are {gap} lower than weekday orders.",
+      "returning": "Returning customers spend {multiple} more per order than new ones.",
+      "tags": {
+        "attention": "Needs attention",
+        "opportunity": "Opportunity",
+        "strength": "Strength"
+      }
+    }
+  },
+  "WhoItsFor": {
+    "eyebrow": "Who it’s for",
+    "title": "Built for Owners, Not Analysts.",
+    "intro": "You don’t need a data team. If you run a business and make decisions every day, Apex was made for you.",
+    "segments": {
+      "retail": {
+        "title": "Retail shops",
+        "body": "Know what to reorder, what to discount, and what to drop.",
+        "question": "“Which items should I reorder this week?”"
+      },
+      "cafes": {
+        "title": "Cafés & restaurants",
+        "body": "See your busiest hours, best sellers, and slow days at a glance.",
+        "question": "“Why were Tuesdays slow this month?”"
+      },
+      "online": {
+        "title": "Online stores",
+        "body": "Understand why orders rise or fall and where your buyers come from.",
+        "question": "“Which products brought in new customers?”"
+      },
+      "wholesale": {
+        "title": "Wholesale & distribution",
+        "body": "Track stock, payments, and your top accounts in one place.",
+        "question": "“Which clients are late on payments?”"
+      }
+    }
+  },
+  "Trust": {
+    "eyebrow": "Trust & security",
+    "title": "Your Data Stays Yours.",
+    "intro": "Apex only reads what you connect, shows where every number comes from, and lets you remove your data at any time.",
+    "items": {
+      "encrypted": {
+        "title": "Encrypted",
+        "body": "Your data is encrypted in transit and at rest."
+      },
+      "readOnly": {
+        "title": "Read-only access",
+        "body": "Apex reads your data. It never edits or deletes anything."
+      },
+      "verifiable": {
+        "title": "Answers you can check",
+        "body": "Every answer shows the numbers it is based on."
+      },
+      "control": {
+        "title": "You stay in control",
+        "body": "Disconnect a source or delete your data whenever you want."
+      }
+    }
+  },
+  "Faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, Answered.",
+    "intro": "Still have a question? <link>Get in touch with the Apex team.</link>",
+    "items": {
+      "arabic": {
+        "question": "Does Apex work in Arabic?",
+        "answer": "Yes. You can switch the interface between English and Arabic, and ask Apex questions in either language."
+      },
+      "data": {
+        "question": "What data do I need to get started?",
+        "answer": "A spreadsheet is enough. Upload an Excel or CSV file, or connect Google Sheets with your sales, inventory, or payments, and Apex takes it from there."
+      },
+      "accuracy": {
+        "question": "How accurate are Apex’s answers?",
+        "answer": "Apex only answers from the data you connect, and every answer shows the numbers it is based on, so you can check it yourself. The more complete your data, the better the answers."
+      },
+      "security": {
+        "question": "Is my business data safe?",
+        "answer": "Yes. Your data is encrypted in transit and at rest, Apex only has read-only access, and you can disconnect a source or delete your data at any time."
+      },
+      "pricing": {
+        "question": "How much does Apex cost?",
+        "answer": "TODO: pricing answer (free during the beta? paid plans?)"
+      },
+      "export": {
+        "question": "Can I export reports?",
+        "answer": "TODO: confirm export formats (PDF? Excel?) with the team"
+      }
+    }
+  },
+  "Cta": {
+    "title": "Your Data Has More to Tell.",
+    "body": "Discover the insights behind your numbers and make your next decision with confidence."
+  },
+  "Footer": {
+    "description": "Apex is an AI business operations agent that turns business data into clear insights and recommendations.",
+    "product": "Product",
+    "company": "Company",
+    "contact": "Contact",
+    "about": "About",
+    "contactUs": "Contact us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "rights": "© 2026 Apex. All rights reserved."
+  },
+  "NotFound": {
+    "title": "This page doesn’t exist.",
+    "backHome": "Back to home"
+  }
+}
