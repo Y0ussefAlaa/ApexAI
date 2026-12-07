@@ -20,6 +20,7 @@ import { InsightList } from "@/features/dashboard/components/insight-list";
 import { ProductPerformance } from "@/features/dashboard/components/product-performance";
 import { RevenueChart } from "@/features/dashboard/components/revenue-chart";
 import { formatCurrency, formatMonth, formatMultiple, formatPercent } from "@/lib/format";
+import { CHART_REPLAY_MS } from "@/lib/motion";
 
 export function Discover() {
   const t = useTranslations("Discover");
@@ -60,6 +61,7 @@ export function Discover() {
         >
           <RevenueChart
             className="mt-6"
+            replayEvery={CHART_REPLAY_MS}
             label={t("revenue.chartLabel")}
             bars={revenue.monthly.map((m, i) => ({
               key: m.month.toISOString(),
@@ -77,6 +79,7 @@ export function Discover() {
         >
           <ProductPerformance
             className="mt-8 lg:mt-auto lg:pt-8"
+            replayEvery={CHART_REPLAY_MS}
             rows={products.map((p) => ({
               key: p.id,
               label: t("sales.row", { product: product(p.id), revenue: formatCurrency(p.revenue, locale, { compact: true }) }),
@@ -90,6 +93,7 @@ export function Discover() {
         <DashboardCard title={t("customers.title")} description={t("customers.body")}>
           <CustomerMix
             className="mt-8 lg:mt-11"
+            replayEvery={CHART_REPLAY_MS}
             returningLabel={t("customers.returning")}
             newLabel={t("customers.new")}
             rows={returningShareByWeek.map((share, i) => ({

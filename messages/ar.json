@@ -39,6 +39,15 @@
       "a": "المنتج A",
       "b": "المنتج B",
       "c": "المنتج C"
+    },
+    "account": {
+      "business": "شركة النيل للتوزيع",
+      "businessInitials": "ن",
+      "user": "عمر حسن",
+      "userInitials": "ع"
+    },
+    "people": {
+      "ahmed": "أحمد فتحي"
     }
   },
   "Hero": {
@@ -283,5 +292,205 @@
   "NotFound": {
     "title": "هذه الصفحة غير موجودة.",
     "backHome": "العودة إلى الرئيسية"
+  },
+  "Auth": {
+    "backToSite": "العودة إلى الموقع",
+    "legal": "روابط قانونية",
+    "orWithEmail": "أو بالبريد الإلكتروني",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "you@yourbusiness.com",
+    "password": "كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "signIn": {
+      "metaTitle": "تسجيل الدخول",
+      "eyebrow": "تسجيل الدخول",
+      "title": "مرحبًا بعودتك.",
+      "subtitle": "سجّل الدخول لتعرف ما الذي تغيّر في عملك، وما خطوتك التالية.",
+      "google": "المتابعة باستخدام Google",
+      "passwordPlaceholder": "كلمة المرور",
+      "forgotPassword": "نسيت كلمة المرور؟",
+      "remember": "تذكّرني على هذا الجهاز",
+      "submit": "تسجيل الدخول",
+      "noAccount": "جديد على Apex؟",
+      "createAccount": "أنشئ حسابًا"
+    },
+    "signUp": {
+      "metaTitle": "إنشاء حساب",
+      "eyebrow": "ابدأ الآن",
+      "title": "أنشئ حسابك.",
+      "subtitle": "اربط بياناتك مرة واحدة، ثم اسأل Apex أي شيء عن عملك.",
+      "google": "التسجيل باستخدام Google",
+      "name": "الاسم الكامل",
+      "namePlaceholder": "اسمك",
+      "business": "اسم النشاط التجاري",
+      "businessPlaceholder": "نشاطك التجاري",
+      "email": "البريد الإلكتروني للعمل",
+      "passwordPlaceholder": "أنشئ كلمة مرور",
+      "passwordHint": "8 أحرف على الأقل.",
+      "terms": "أوافق على <terms>شروط الخدمة</terms> و<privacy>سياسة الخصوصية</privacy>.",
+      "submit": "إنشاء الحساب",
+      "haveAccount": "لديك حساب بالفعل؟",
+      "signInLink": "تسجيل الدخول"
+    }
+  },
+  "App": {
+    "addData": "أضف بياناتك",
+    "nav": {
+      "home": "الانتقال إلى النظرة العامة",
+      "menu": "القائمة",
+      "workspace": "مساحة العمل",
+      "signOut": "تسجيل الخروج"
+    },
+    "roles": {
+      "owner": "المالك"
+    },
+    "dashboard": {
+      "title": "نظرة عامة",
+      "description": "ما الذي تغيّر في عملك، وما الذي يحتاج إليك اليوم.",
+      "empty": {
+        "title": "لا توجد بيانات بعد",
+        "body": "أضف مبيعاتك أو مخزونك أو فواتيرك، وسيجهّز Apex ملخّصك الأول هنا."
+      }
+    },
+    "chat": {
+      "title": "اسأل Apex",
+      "description": "اسأل أي شيء عن عملك، بالعربية أو الإنجليزية.",
+      "empty": {
+        "title": "أضف بياناتك لتبدأ في السؤال",
+        "body": "يجيبك Apex من أرقامك أنت، ويوضّح كيف توصّل إلى كل إجابة."
+      }
+    },
+    "insights": {
+      "title": "الرؤى",
+      "description": "ما وجده Apex في بياناتك: مشكلات وفرص ونقاط قوة.",
+      "empty": {
+        "title": "لا توجد رؤى بعد",
+        "body": "يفحص Apex بياناتك ويعرض هنا ما يجده، مع الأرقام التي تدعم كل نتيجة."
+      }
+    },
+    "approvals": {
+      "title": "الموافقات",
+      "description": "إجراءات يقترحها Apex وتنتظر قرارك.",
+      "empty": {
+        "title": "لا شيء ينتظرك",
+        "body": "عندما يقترح Apex إجراءً، مثل أمر شراء أو رسالة إلى العملاء، ينتظر هنا حتى توافق عليه أو ترفضه."
+      }
+    },
+    "activity": {
+      "title": "سجل النشاط",
+      "description": "كل ما فعله Apex وفريقك، ومتى.",
+      "empty": {
+        "title": "لا يوجد نشاط بعد",
+        "body": "سيُسجَّل هنا كل فحص واقتراح وقرار."
+      }
+    },
+    "data": {
+      "title": "البيانات",
+      "description": "الملفات التي يقرؤها Apex، ومدى اكتمالها.",
+      "empty": {
+        "title": "لا توجد ملفات بعد",
+        "body": "أضف طلباتك وعملاءك ومنتجاتك وفواتيرك. يفحص Apex كل ملف قبل استخدامه."
+      },
+      "types": {
+        "excel": "Excel",
+        "csv": "CSV",
+        "sheets": "Google Sheets"
+      },
+      "tables": {
+        "orders": "الطلبات",
+        "customers": "العملاء",
+        "products": "المنتجات",
+        "invoices": "الفواتير",
+        "stock": "المخزون"
+      },
+      "rows": "{count, plural, zero {لا صفوف} one {صف واحد} two {صفان} few {{rows} صفوف} many {{rows} صفًا} other {{rows} صف}}",
+      "sources": {
+        "title": "المصادر المتصلة",
+        "count": "{count, plural, zero {لا مصادر} one {مصدر واحد} two {مصدران} few {{count} مصادر} many {{count} مصدرًا} other {{count} مصدر}}",
+        "updated": "آخر تحديث {date}",
+        "synced": "آخر مزامنة {date}، {time}",
+        "complete": "مكتمل بنسبة {percent}",
+        "issues": {
+          "missingPhone": "{count, plural, zero {لا يوجد عميل بلا رقم هاتف} one {عميل واحد بلا رقم هاتف} two {عميلان بلا رقم هاتف} few {{rows} عملاء بلا رقم هاتف} many {{rows} عميلًا بلا رقم هاتف} other {{rows} عميل بلا رقم هاتف}}",
+          "repeatedInvoiceNumber": "{count, plural, zero {لا أرقام فواتير مكررة} one {رقم فاتورة واحد مكرر} two {رقما فاتورة مكرران} few {{rows} أرقام فواتير مكررة} many {{rows} رقمًا مكررًا للفواتير} other {{rows} رقم فاتورة مكرر}}"
+        }
+      },
+      "import": {
+        "title": "إضافة {file}",
+        "sheet": "ورقة «{sheet}»",
+        "columns": "{count, plural, zero {لا أعمدة} one {عمود واحد} two {عمودان} few {{count} أعمدة} many {{count} عمودًا} other {{count} عمود}}",
+        "steps": {
+          "label": "خطوات الاستيراد",
+          "upload": "الرفع",
+          "sheet": "اختيار الورقة",
+          "match": "مطابقة الأعمدة",
+          "check": "الفحص والاستيراد",
+          "done": "(تمّت)"
+        },
+        "matchIntro": "طابق Apex أعمدة ملفك مع حقوله.",
+        "matchPending": "مطابقة واحدة تحتاج إليك.",
+        "matchDone": "تم تأكيد كل المطابقات.",
+        "head": {
+          "column": "عمودك",
+          "example": "مثال",
+          "field": "حقل Apex",
+          "match": "المطابقة"
+        },
+        "fields": {
+          "orderId": "رقم الطلب",
+          "orderDate": "تاريخ الطلب",
+          "customer": "العميل",
+          "product": "المنتج",
+          "quantity": "الكمية",
+          "unitPrice": "سعر الوحدة",
+          "salesRep": "مندوب المبيعات"
+        },
+        "notes": {
+          "dayMonthYear": "يوم/شهر/سنة",
+          "cartons": "بالكرتونة",
+          "usd": "بالدولار الأمريكي"
+        },
+        "skip": "لن يُستورد",
+        "status": {
+          "sure": "مطابق",
+          "skipped": "مُستبعَد",
+          "confirmed": "أكّدتها أنت"
+        },
+        "looksLike": "يبدو أن «{value}» هو {name}",
+        "confirm": "تأكيد",
+        "checks": {
+          "title": "{count, plural, zero {لا توجد صفوف للفحص} one {الفحص الأول لصف واحد} two {الفحص الأول لصفين} few {الفحص الأول لـ{rows} صفوف} many {الفحص الأول لـ{rows} صفًا} other {الفحص الأول لـ{rows} صف}}",
+          "ready": "{count, plural, zero {صفوف جاهزة} one {صف جاهز} two {صفان جاهزان} few {صفوف جاهزة} many {صفًا جاهزًا} other {صف جاهز}}",
+          "fixed": "أصلحها Apex لك",
+          "needYou": "تحتاج إليك",
+          "duplicates": "{count, plural, zero {طلبات مكررة} one {طلب مكرر} two {طلبان مكرران} few {طلبات مكررة} many {طلبًا مكررًا} other {طلب مكرر}}"
+        },
+        "reasons": {
+          "textDates": "تواريخ مكتوبة كنص",
+          "extraSpaces": "مسافات زائدة",
+          "noCustomer": "بلا اسم عميل"
+        },
+        "learned": "سيتذكر Apex كلماتك في المرة القادمة: {terms}.",
+        "term": "«{term}» تعني {meaning}",
+        "meanings": {
+          "carton": "كرتونة",
+          "customer": "عميل",
+          "salesRep": "مندوب مبيعات"
+        },
+        "submit": "{count, plural, zero {لا صفوف للاستيراد} one {استيراد صف واحد} two {استيراد صفين} few {استيراد {rows} صفوف} many {استيراد {rows} صفًا} other {استيراد {rows} صف}}",
+        "confirmFirst": "أكّد أولًا المطابقة التي تحتاج إليك.",
+        "waiting": "{count, plural, zero {لا توجد صفوف تنتظرك.} one {الصف الذي يحتاج إليك ينتظر جانبًا حتى تصلحه.} two {الصفان اللذان يحتاجان إليك ينتظران جانبًا حتى تصلحهما.} few {الصفوف الـ{rows} التي تحتاج إليك تنتظر جانبًا حتى تصلحها.} many {الـ{rows} صفًا التي تحتاج إليك تنتظر جانبًا حتى تصلحها.} other {الـ{rows} صف التي تحتاج إليك تنتظر جانبًا حتى تصلحها.}}",
+        "done": "{count, plural, zero {لم يُضف أي صف.} one {أُضيف صف واحد إلى {table}.} two {أُضيف صفان إلى {table}.} few {أُضيفت {rows} صفوف إلى {table}.} many {أُضيف {rows} صفًا إلى {table}.} other {أُضيف {rows} صف إلى {table}.}}"
+      }
+    },
+    "team": {
+      "title": "الفريق والصلاحيات",
+      "description": "من يستخدم Apex، وما الذي يمكن لكل شخص الموافقة عليه.",
+      "empty": {
+        "title": "أنت وحدك الآن",
+        "body": "ادعُ فريقك وحدّد ما يمكن لكل شخص رؤيته والموافقة عليه."
+      }
+    }
   }
 }

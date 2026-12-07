@@ -27,12 +27,12 @@ export function Hero() {
       <div className="relative flex flex-col items-center pt-16 pb-20 text-center md:pt-26 md:pb-30">
         <CornerMarks />
 
-        <p className="inline-flex items-center gap-2 rounded-full border border-brand-soft/28 bg-brand/8 px-3.5 py-[7px] font-display text-sm leading-[17px] font-medium text-brand-foreground">
+        {/* <p className="inline-flex items-center gap-2 rounded-full border border-brand-soft/28 bg-brand/8 px-3.5 py-[7px] font-display text-sm leading-[17px] font-medium text-brand-foreground">
           <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand" />
           <span className="ltr:uppercase">{t("badge")}</span>
           <span aria-hidden>·</span>
           <span className="ltr:uppercase">{t("badgeLanguages")}</span>
-        </p>
+        </p> */}
 
         <DisplayHeading as="h1" size="hero" className="mt-6.5">
           <span className="block">{t("titleLine1")}</span>

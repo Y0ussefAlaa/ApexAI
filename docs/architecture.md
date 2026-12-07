@@ -7,8 +7,15 @@ browser: /            proxy.ts           →  redirect to /en or /ar (browser la
 browser: /ar          app/[locale]/layout.tsx         <html lang="ar" dir="rtl">, fonts, messages
                         └─ (marketing)/layout.tsx     header · <main> · footer
                              └─ (marketing)/page.tsx  Hero, Walkthrough, … FinalCta
+browser: /ar/sign-in  (auth)/layout.tsx → sign-in/page.tsx   form + brand panel
+browser: /ar/dashboard (app)/layout.tsx                      sidebar (desktop) or top bar + ☰ (phones)
+                             └─ dashboard/page.tsx    page title + content
 browser: /ar/xyz      [...rest]/page.tsx → notFound() → [locale]/not-found.tsx
 ```
+
+Signing in (demo mode for now): the form checks its fields in the browser, then
+`router.replace("/dashboard")` opens the app. No session yet, so the app pages are open to anyone
+(see [roadmap.md](roadmap.md), Phase 2).
 
 - **`[locale]`** is the first part of every URL. `i18n/request.ts` reads it (through
   `next/root-params`) and loads `messages/<locale>.json`.
@@ -23,11 +30,16 @@ Server components render to HTML and send no JavaScript. Only these files run in
 
 | Client component | Why it needs the browser |
 | --- | --- |
-| `features/marketing/components/language-switcher.tsx` | reads the current path |
+| `components/layout/language-switcher.tsx` | reads the current path |
 | `features/marketing/components/mobile-menu.tsx` | open/close state, Escape key |
 | `components/ui/video-player.tsx` | autoplay/pause on scroll, sound after the first click |
 | `components/ui/animated-number.tsx` | counts numbers up when they scroll into view |
 | `components/ui/animate-on-view.tsx` | makes chart bars grow when the chart scrolls into view |
+| `components/ui/password-input.tsx` | shows / hides the password |
+| `features/auth/components/auth-form.tsx` | handles the submit, then opens the app |
+| `features/app-shell/components/sidebar-nav-link.tsx` | reads the current path to highlight the page you are on |
+| `features/app-shell/components/mobile-nav.tsx` | opens and closes the phone menu (`<dialog>`) |
+| `features/data/components/import-review.tsx` | confirming a column match, then importing |
 
 Keep it this way: put `"use client"` on the smallest piece that needs it, never on a whole section.
 

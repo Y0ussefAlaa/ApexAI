@@ -7,8 +7,8 @@ The rule behind the layout: **`app/` decides _which_ page, `features/` decides _
 app  →  features  →  components  →  lib
 ```
 
-`components/` never imports from `features/`. `features/marketing` may use `features/dashboard`
-and `features/agent` (the landing shows previews of them); those never import from `marketing`.
+`components/` never imports from `features/`. `features/marketing` and `features/auth` may use
+`features/dashboard` and `features/agent` (they show previews of them); those never import from `marketing` or `auth`.
 
 ---
 
@@ -42,9 +42,21 @@ Files here stay short: they pick the layout and list the sections. The real UI l
 | `[locale]/[...rest]/page.tsx` | Sends unknown URLs (`/en/xyz`) to the 404 page |
 | `[locale]/(marketing)/layout.tsx` | Public pages shell: skip link, header, `<main>` column, footer |
 | `[locale]/(marketing)/page.tsx` | The landing page: the 11 sections in order + hreflang links |
+| `[locale]/(auth)/layout.tsx` | Account pages shell: skip link only (no site header/footer) |
+| `[locale]/(auth)/sign-in/page.tsx` | `/sign-in`: `<AuthShell>` + sign in form + sample answer panel |
+| `[locale]/(auth)/sign-up/page.tsx` | `/sign-up`: `<AuthShell>` + sign up form + "How Apex works" panel |
+| `[locale]/(app)/layout.tsx` | Logged-in app shell: skip link + `<AppShell>` (sidebar, phone menu); not indexed by search engines |
+| `[locale]/(app)/dashboard/page.tsx` | `/dashboard`: Overview |
+| `[locale]/(app)/chat/page.tsx` | `/chat`: Ask Apex |
+| `[locale]/(app)/insights/page.tsx` | `/insights`: what Apex found in the data |
+| `[locale]/(app)/approvals/page.tsx` | `/approvals`: suggested actions waiting for a decision |
+| `[locale]/(app)/activity/page.tsx` | `/activity`: Activity log |
+| `[locale]/(app)/data/page.tsx` | `/data`: the files Apex reads |
+| `[locale]/(app)/team/page.tsx` | `/team`: Team & roles |
 
-`(marketing)` is a **route group**: the parentheses keep it out of the URL. Later: `(auth)` for
-sign in/up and `(app)` for the logged-in product, each with its own layout (see [roadmap.md](roadmap.md)).
+`(marketing)`, `(auth)` and `(app)` are **route groups**: the parentheses keep them out of the URL
+(`/en/dashboard`, not `/en/app/dashboard`), and each group has its own layout. The app pages show
+their title and an empty state for now (see [roadmap.md](roadmap.md)).
 
 ## `src/components/` — generic building blocks
 
@@ -58,7 +70,13 @@ No business words here (no "revenue", no "product"). Anything in this folder cou
 | `layout/display-heading.tsx` | The big condensed headings (hero, section titles, CTA) |
 | `layout/eyebrow.tsx` | Small uppercase label with the purple diamond |
 | `layout/corner-marks.tsx` | The "+" marks at the corners of framed boxes |
+| `layout/language-switcher.tsx` | EN \| AR switch, used by the site header, the auth pages and the app sidebar *(client)* |
+| `layout/skip-link.tsx` | "Skip to content" link, first in every layout |
+| `layout/page-header.tsx` | `<PageHeader>`: an app page's title (`<h1>`) and the line under it |
+| `ui/empty-state.tsx` | `<EmptyState>`: icon, title, one sentence and an optional next step, for pages with nothing yet |
 | `ui/button.tsx` | `<Button>` and `buttonVariants()` (primary/secondary × lg/sm) |
+| `ui/input.tsx` | `<Input>` text field (48px, sunken background, purple focus ring) |
+| `ui/password-input.tsx` | `<PasswordInput>`: field + eye button to show/hide the password *(client)* |
 | `ui/play-badge.tsx` | Round purple play icon |
 | `ui/video-player.tsx` | Video that plays by itself, loops, no controls; sound on after the first click *(client)* |
 | `ui/animated-number.tsx` | Counts a number up from 0 when it scrolls into view *(client)* |
@@ -72,7 +90,6 @@ No business words here (no "revenue", no "product"). Anything in this folder cou
 | --- | --- |
 | `components/site-header.tsx` | Sticky header: logo, section links, language switch, Sign in, Get started |
 | `components/site-footer.tsx` | Footer columns, copyright, legal links |
-| `components/language-switcher.tsx` | EN \| AR switch *(client)* |
 | `components/mobile-menu.tsx` | ☰ menu for phones *(client)* |
 | `sections/hero.tsx` | Badge, headline with gradient, subtitle, buttons |
 | `sections/walkthrough.tsx` | Intro video (or "coming soon" until the file exists) |
@@ -81,10 +98,39 @@ No business words here (no "revenue", no "product"). Anything in this folder cou
 | `sections/how-it-works.tsx` | Four steps with progress line and result cards |
 | `sections/ask-apex.tsx` | AI agent section with a sample conversation |
 | `sections/discover.tsx` | 2×2 dashboard preview: revenue, products, customers, opportunities |
-| `sections/who-its-for.tsx` | Four business types with example questions |
-| `sections/trust.tsx` | Four data promises |
-| `sections/faq.tsx` | Questions with native `<details>` accordions |
+| `sections/who-its-for.tsx` | Four business types with example questions *(hidden for now)* |
+| `sections/trust.tsx` | Four data promises *(hidden for now)* |
+| `sections/faq.tsx` | Questions with native `<details>` accordions *(hidden for now)* |
 | `sections/final-cta.tsx` | Closing box with buttons |
+
+### `auth/` — sign in and sign up
+
+| File | What it is |
+| --- | --- |
+| `components/auth-shell.tsx` | Two columns: logo, language switch, form, footer · framed brand panel (desktop only) |
+| `components/auth-form.tsx` | The `<form>`; demo mode: a valid form opens `/dashboard`, nothing is sent *(client)* |
+| `components/form-parts.tsx` | Title block, Google button, "or" divider, labelled `<Field>` |
+| `components/sign-in-form.tsx` | Email, password, forgot password, keep me signed in |
+| `components/sign-up-form.tsx` | Name, business name, work email, password, terms |
+| `components/sign-in-showcase.tsx` | Panel: hero headline, sample Apex answer, data sources |
+| `components/sign-up-showcase.tsx` | Panel: the four "How Apex works" steps |
+
+### `app-shell/` — the frame of the logged-in app
+
+| File | What it is |
+| --- | --- |
+| `components/app-shell.tsx` | Desktop: sidebar on the start side + the page. Phones: top bar with logo and ☰ |
+| `components/app-sidebar.tsx` | Sidebar content: logo, business, page links, language switch, person + sign out |
+| `components/sidebar-nav-link.tsx` | One sidebar link; highlights the page you are on *(client)* |
+| `components/mobile-nav.tsx` | ☰ button + the phone menu, a native `<dialog>` showing the same sidebar *(client)* |
+| `components/nav-icons.ts` | The icon of each app page (sidebar and empty states) |
+
+### `data/` — the Data page (`/data`)
+
+| File | What it is |
+| --- | --- |
+| `components/source-list.tsx` | Cards of the files Apex reads: type, rows, last update, problems, % complete |
+| `components/import-review.tsx` | A file on its way in: steps, column matches, first check, Import button *(client)* |
 
 ### `dashboard/` — pieces of the future dashboard (already used by the landing)
 
@@ -116,7 +162,7 @@ All are presentational: they receive ready strings and numbers (0–1 ratios), t
 
 | File | What it holds |
 | --- | --- |
-| `site.ts` | Site name, URL, contact email, routes, section anchors, nav lists |
+| `site.ts` | Site name, URL, contact email, routes, section anchors, hidden landing sections, nav lists (site and app sidebar) |
 | `data-sources.ts` | Supported data sources (Excel, CSV, Google Sheets) |
 | `media.ts` | Intro video file names |
 
@@ -125,11 +171,12 @@ All are presentational: they receive ready strings and numbers (0–1 ratios), t
 | File | What it is |
 | --- | --- |
 | `data/demo-business.ts` | Every sample number + values computed from them (−12%, 81%…) |
+| `data/demo-files.ts` | Sample files for the Data page and one sample import, with their types |
 | `i18n/routing.ts` | Languages, default language, text direction |
 | `i18n/navigation.ts` | Language-aware `Link`, `redirect`, `usePathname`, `useRouter` |
 | `i18n/request.ts` | Loads the right `messages/*.json` for each request |
 | `lib/utils.ts` | `cn()` — merges Tailwind classes |
-| `lib/format.ts` | Money, percent, numbers, months, lists — safe in Arabic |
+| `lib/format.ts` | Money, percent, numbers, months, days, times, lists, file names — safe in Arabic |
 | `lib/motion.ts` | Animation helpers: "reduce motion" check, easing, run once on first view |
 | `lib/public-files.ts` | Server-only: does a file exist in `/public`? (used for the video) |
 | `types/next-intl.d.ts` | Makes `t("…")` keys type-checked |
@@ -144,7 +191,7 @@ All are presentational: they receive ready strings and numbers (0–1 ratios), t
 | Something only one area uses | `features/<area>/components/` |
 | A generic piece (no business words) | `components/ui/` or `components/layout/` |
 | A link, anchor, list of options, file name | `config/` |
-| Sample numbers | `data/demo-business.ts` |
+| Sample numbers | `data/demo-business.ts` (Data page files: `data/demo-files.ts`) |
 | Any visible text | `messages/en.json` **and** `messages/ar.json` |
 | A color or text size that doesn't exist | a token in `app/globals.css` |
 | API calls (when the backend is ready) | `lib/api/` |

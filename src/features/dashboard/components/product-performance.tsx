@@ -1,6 +1,7 @@
 /**
  * <ProductPerformance> — one row per product: name · revenue, change %, and a bar.
- * Bars grow and percentages count when the list scrolls into view.
+ * Bars grow and percentages count when the list scrolls into view;
+ * the bars grow again every `replayEvery` ms if it is set.
  */
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { AnimateOnView } from "@/components/ui/animate-on-view";
@@ -26,9 +27,16 @@ const barTone = {
   negative: "bg-destructive",
 };
 
-export function ProductPerformance({ rows, className }: { rows: ProductRow[]; className?: string }) {
+type ProductPerformanceProps = {
+  rows: ProductRow[];
+  /** replay the grow animation this often (ms) while the list is on screen */
+  replayEvery?: number;
+  className?: string;
+};
+
+export function ProductPerformance({ rows, replayEvery, className }: ProductPerformanceProps) {
   return (
-    <AnimateOnView className={className}>
+    <AnimateOnView className={className} replayEvery={replayEvery}>
     <ul className="flex flex-col gap-4">
       {rows.map(({ key, label, change, changeTone = "negative", ratio, tone = "primary" }, index) => (
         <li key={key}>
@@ -41,6 +49,7 @@ export function ProductPerformance({ rows, className }: { rows: ProductRow[]; cl
           {/* the bar grows from the start side, so it flips by itself in Arabic */}
           <div aria-hidden className="mt-2 h-2 rounded-full bg-line/5">
             <div
+              data-bar
               className={cn("h-full rounded-full", growFromStart, barTone[tone])}
               style={{ width: `${ratio * 100}%`, transitionDelay: `${index * 120}ms` }}
             />

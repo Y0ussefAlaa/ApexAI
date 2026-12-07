@@ -38,7 +38,9 @@ public/videos/apex-demo.mp4
 
 ## الأنيميشن
 
-الأرقام بتعدّ من 0 والـ charts بتطلع لفوق أول ما السكشن يظهر على الشاشة. لو عايز رقم جديد يعدّ، حطه جوه `<AnimatedNumber value="..." />`. ولو عايز bars تطلع، حط الـ chart جوه `<AnimateOnView>` واستخدم `growUp` أو `growFromStart` من `features/dashboard/components/bar-animation.ts`. ولو المستخدم قافل الحركة من إعدادات جهازه، مفيش حاجة بتتحرك. التفاصيل في [styling-and-tokens.md](../styling-and-tokens.md#animations).
+الأرقام بتعدّ من 0 والـ charts بتطلع لفوق أول ما السكشن يظهر على الشاشة. لو عايز رقم جديد يعدّ، حطه جوه `<AnimatedNumber value="..." />`. ولو عايز bars تطلع، حط الـ chart جوه `<AnimateOnView>` واستخدم `growUp` أو `growFromStart` من `features/dashboard/components/bar-animation.ts`. ولو المستخدم قافل الحركة من إعدادات جهازه، مفيش حاجة بتتحرك. الـ charts بتاعة سكشن AI Agent وسكشن Features بتعيد الـ bars كل 4 ثواني طول ما هي ظاهرة، وبترتيب مختلف كل مرة (`replayEvery`). التفاصيل في [styling-and-tokens.md](../styling-and-tokens.md#animations).
+
+**سكاشن مستخبية:** Who it's for وTrust وFAQ مش ظاهرين في الموقع دلوقتي بس الكود بتاعهم موجود. عشان ترجّع واحد، شيل اسمه من `hiddenSections` في `src/config/site.ts`.
 
 ## الهيكل في سطور
 
@@ -49,10 +51,14 @@ src/
 ├─ app/            الـ routes بس (فايلات صغيرة)
 │  └─ [locale]/
 │     ├─ layout.tsx          <html lang dir> والخطوط
-│     └─ (marketing)/        اللاندنج: header + footer + page.tsx
-├─ components/     حاجات عامة: ui/ (button, video player) و layout/ (section, heading…)
+│     ├─ (marketing)/        اللاندنج: header + footer + page.tsx
+│     ├─ (auth)/             sign-in و sign-up
+│     └─ (app)/              التطبيق بعد الدخول: sidebar + صفحة لكل حاجة (dashboard, chat…)
+├─ components/     حاجات عامة: ui/ (button, input, empty state…) و layout/ (section, heading, page header…)
 ├─ features/
 │  ├─ marketing/   components/ (header, footer…) + sections/ (سكشن في كل فايل)
+│  ├─ auth/        فورم الدخول والتسجيل والبانل اللي جنبه
+│  ├─ app-shell/   الـ sidebar وقائمة الموبايل بتوع التطبيق
 │  ├─ dashboard/   كروت وشارتس الداشبورد (اللاندنج بيستخدمها دلوقتي)
 │  └─ agent/       قطع الشات (اللاندنج بيستخدمها دلوقتي)
 ├─ config/         اللينكات والـ anchors ومصادر البيانات وإعدادات الفيديو
@@ -91,11 +97,12 @@ src/
 | تأكيد وعود الأمان الأربعة مع الباك اند | `messages/*.json` → `Trust` |
 | إجابة سؤال السعر وسؤال التصدير (مستخبيين لحد ما تكتبهم) | `messages/*.json` → `Faq`، وبعدين `sections/faq.tsx` |
 | مراجعة 3 إجابات FAQ أنا كاتبها (البيانات، الدقة، الأمان) | `messages/*.json` → `Faq.items` |
-| صفحات Sign in / Sign up / About / Privacy (اللينكات بتفتح 404 دلوقتي) | [roadmap.md](../roadmap.md) |
+| صفحات About / Privacy / Terms / Forgot password (اللينكات بتفتح 404 دلوقتي) | [roadmap.md](../roadmap.md) |
+| الدخول الحقيقي (sessions ولا JWT؟) وهل زرار Google هيفضل | [roadmap.md](../roadmap.md) |
 
 ## الخطوة الجاية
 
-صفحات الدخول في `(auth)`، وبعدها شكل التطبيق في `(app)` (sidebar + الداشبورد + الشات). الخطة في [roadmap.md](../roadmap.md).
+الدخول شغال demo دلوقتي: أي فورم سليم بيفتح `/dashboard` من غير ما يبعت حاجة. والـ `(app)` فيه الـ sidebar و7 صفحات. صفحة البيانات `/data` بقت شغالة على sample data (`src/data/demo-files.ts`): الملفات المتوصلة وجودتها، وملف بيتعمله import بخطواته. باقي الصفحات فيها العنوان والـ empty state بس. الخطوة الجاية نملا الـ Overview، وبعده الشات. الخطة في [roadmap.md](../roadmap.md).
 
 ## الـ docs الإنجليزي
 

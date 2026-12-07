@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { mainNav, routes } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { LanguageSwitcher } from "./language-switcher";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MobileMenu } from "./mobile-menu";
 
 // Server component. Only the small interactive pieces (language switcher,

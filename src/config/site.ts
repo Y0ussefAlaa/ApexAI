@@ -10,16 +10,25 @@ export const siteConfig = {
   contactEmail: "hello@example.com", // TODO: real team email
 } as const;
 
-// Pages. Sign in/up, about, contact, privacy and terms don't exist yet:
+// Pages. Forgot password, about, contact, privacy and terms don't exist yet:
 // their links show the 404 page until the pages are created (see docs/roadmap.md).
 export const routes = {
   home: "/",
   signIn: "/sign-in",
   signUp: "/sign-up",
+  forgotPassword: "/forgot-password",
   about: "/about",
   contact: "/contact",
   privacy: "/privacy",
   terms: "/terms",
+  // The app (logged-in pages, app/[locale]/(app)/)
+  dashboard: "/dashboard",
+  chat: "/chat",
+  insights: "/insights",
+  approvals: "/approvals",
+  activity: "/activity",
+  data: "/data",
+  team: "/team",
 } as const;
 
 // Section anchors: used by the nav AND by each section's id,
@@ -35,13 +44,23 @@ export const sectionIds = {
   faq: "faq",
 } as const;
 
-// `key` = translation key in messages/*.json → "Nav"
-export const mainNav = [
-  { key: "howItWorks", hash: sectionIds.howItWorks },
-  { key: "aiAgent", hash: sectionIds.aiAgent },
-  { key: "features", hash: sectionIds.features },
-  { key: "faq", hash: sectionIds.faq },
-] as const;
+export type SectionKey = keyof typeof sectionIds;
+
+// Landing sections switched off for now. Their code and texts stay in the project;
+// remove a name from this list to show the section (and its nav link) again.
+export const hiddenSections: readonly SectionKey[] = ["whoItsFor", "trust", "faq"];
+
+export const isSectionShown = (key: SectionKey) => !hiddenSections.includes(key);
+
+// `key` = translation key in messages/*.json → "Nav". Links to hidden sections are left out.
+export const mainNav = (
+  [
+    { key: "howItWorks", hash: sectionIds.howItWorks },
+    { key: "aiAgent", hash: sectionIds.aiAgent },
+    { key: "features", hash: sectionIds.features },
+    { key: "faq", hash: sectionIds.faq },
+  ] as const
+).filter((item) => isSectionShown(item.key));
 
 // `key` = translation key in messages/*.json → "Footer"
 export const companyNav = [
@@ -53,3 +72,22 @@ export const legalNav = [
   { key: "privacy", href: routes.privacy },
   { key: "terms", href: routes.terms },
 ] as const;
+
+// The app sidebar. `key` = translation key in messages/*.json → "App" (the page's title),
+// and the page's icon in features/app-shell/components/nav-icons.ts.
+// The daily loop: see what changed → ask why → approve actions → check what happened.
+export const appNav = [
+  { key: "dashboard", href: routes.dashboard },
+  { key: "chat", href: routes.chat },
+  { key: "insights", href: routes.insights },
+  { key: "approvals", href: routes.approvals },
+  { key: "activity", href: routes.activity },
+] as const;
+
+// Second group of the sidebar: setting things up
+export const workspaceNav = [
+  { key: "data", href: routes.data },
+  { key: "team", href: routes.team },
+] as const;
+
+export type AppPageKey = (typeof appNav)[number]["key"] | (typeof workspaceNav)[number]["key"];

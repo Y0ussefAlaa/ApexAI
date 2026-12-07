@@ -11,7 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { mainNav, routes } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { LanguageSwitcher } from "./language-switcher";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);

@@ -11,6 +11,9 @@ export function prefersReducedMotion(): boolean {
 /** fast at the start, gentle at the end */
 export const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
+/** How often the landing's charts replay their bars while on screen (ms) */
+export const CHART_REPLAY_MS = 4000;
+
 /**
  * Calls `onEnter` once, the first time `element` scrolls into view.
  * Returns a cleanup function.

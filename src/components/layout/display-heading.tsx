@@ -9,6 +9,10 @@ const sizes = {
   section: "text-h2-mobile md:text-h2",
   compact: "text-h2-mobile md:text-h2-compact",
   cta: "text-cta-mobile md:text-cta",
+  /** auth pages: titles that sit in a 400px form column */
+  form: "text-h2-mobile md:text-display-sm",
+  /** app pages: the title at the top of each page (<PageHeader>) */
+  page: "text-page-title",
 };
 
 type DisplayHeadingProps = {

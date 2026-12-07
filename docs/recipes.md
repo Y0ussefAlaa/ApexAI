@@ -64,7 +64,15 @@ Step-by-step answers to "how do I…".
 
 Edit `src/data/demo-business.ts`. Percentages like −12% and 81% are computed from it, so every section updates together.
 
+## Hide or show a landing section
+
+`hiddenSections` in `src/config/site.ts` lists the sections that are switched off (now: Who it's for,
+Trust, FAQ). Their files and texts stay in the project. Remove a name from the list to show the
+section again; its header/footer link (if it has one, like FAQ) comes back by itself.
+
 ## Show the hidden FAQ questions (pricing, export)
+
+(The FAQ section itself is hidden for now — see the recipe above.)
 
 1. Write the answers in both messages files (`Faq.items.pricing.answer`, `Faq.items.export.answer`).
 2. Add `"pricing"` and `"export"` to `visibleQuestions` in `src/features/marketing/sections/faq.tsx`.

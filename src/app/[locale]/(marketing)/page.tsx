@@ -1,9 +1,11 @@
 /**
  * The landing page: just the sections, in order.
  * Each section lives in src/features/marketing/sections/.
+ * Some are switched off for now: see `hiddenSections` in src/config/site.ts.
  */
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
+import { isSectionShown } from "@/config/site";
 import { AskApex } from "@/features/marketing/sections/ask-apex";
 import { DataSources } from "@/features/marketing/sections/data-sources";
 import { Discover } from "@/features/marketing/sections/discover";
@@ -43,9 +45,9 @@ export default function HomePage() {
       <HowItWorks />
       <AskApex />
       <Discover />
-      <WhoItsFor />
-      <Trust />
-      <Faq />
+      {isSectionShown("whoItsFor") && <WhoItsFor />}
+      {isSectionShown("trust") && <Trust />}
+      {isSectionShown("faq") && <Faq />}
       <FinalCta />
     </>
   );

@@ -1,5 +1,5 @@
 /**
- * Number, money, percent and month formatting for both languages.
+ * Number, money, percent, month, day and time formatting for both languages.
  * Always format numbers here — never type "$132,000" in a component.
  */
 import { localeDirection, type Locale } from "@/i18n/routing";
@@ -12,10 +12,11 @@ const numberLocale: Record<Locale, string> = {
 };
 const CURRENCY = "USD";
 
-// Month names follow the page language (Nov / نوفمبر).
+// Month names follow the page language (Nov / نوفمبر); days and hours keep
+// Western digits like the numbers above ("-u-nu-latn" = Latin digits).
 const dateLocale: Record<Locale, string> = {
   en: "en-US",
-  ar: "ar",
+  ar: "ar-u-nu-latn",
 };
 
 // Use the real minus sign (−) like the design, not a hyphen.
@@ -65,6 +66,12 @@ export function formatMultiple(value: number, locale: Locale) {
   return isolate(`${new Intl.NumberFormat(numberLocale[locale]).format(value)}×`, locale);
 }
 
+// File names, column titles and codes ("orders_2026.xlsx") always read left to right,
+// even inside an Arabic sentence.
+export function formatLtr(text: string, locale: Locale) {
+  return isolate(text, locale);
+}
+
 // ["212", "208"] → "212, 208" (Arabic uses its own comma: "212، 208")
 export function formatList(items: string[], locale: Locale) {
   return items.join(locale === "ar" ? "، " : ", ");
@@ -74,4 +81,20 @@ export function formatList(items: string[], locale: Locale) {
 // (otherwise a visitor in America would see "October" for 1 November).
 export function formatMonth(date: Date, locale: Locale, month: "long" | "short" = "long") {
   return new Intl.DateTimeFormat(dateLocale[locale], { month, timeZone: "UTC" }).format(date);
+}
+
+// "Dec 6" / "6 ديسمبر"
+export function formatDay(date: Date, locale: Locale) {
+  return new Intl.DateTimeFormat(dateLocale[locale], { day: "numeric", month: "short", timeZone: "UTC" }).format(date);
+}
+
+// "05:58" (24-hour clock in both languages)
+export function formatTime(date: Date, locale: Locale) {
+  const text = new Intl.DateTimeFormat(dateLocale[locale], {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "UTC",
+  }).format(date);
+  return isolate(text, locale);
 }

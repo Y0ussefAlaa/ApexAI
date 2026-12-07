@@ -35,6 +35,8 @@ Everything lives in `src/app/globals.css`. Values are measured from the Figma fi
 | `text-cta` | 95 / 1.1 | Barlow Condensed | final CTA (`text-cta-mobile` 44px) |
 | `text-h2` | 77.8 / 1 | Barlow Condensed | section titles (`text-h2-mobile` 40px) |
 | `text-h2-compact` | 72 / 1 | Barlow Condensed | title next to the chat panel |
+| `text-display-sm` | 60 / 1.05 | Barlow Condensed | auth page titles (sign in, sign up) |
+| `text-page-title` | 36 / 1.05 | Barlow Condensed | the title at the top of each app page (`<PageHeader>`) |
 | `text-number` | 44 / 1.2 | both | 01 / 02 / 03, "$132,000" |
 | `text-title-lg` | 24 / 1.2 | Barlow | problem row titles |
 | `text-title` | 22 / 1.2 | Barlow | card titles |
@@ -72,6 +74,11 @@ Numbers count up and chart bars grow the first time they scroll into view.
 - The final values are in the HTML from the server; the animation only starts in the browser.
 - With "reduce motion" on in the system settings, nothing moves — everything shows in its final state.
 - Speed: `duration` prop on `AnimatedNumber` (default 1200 ms), `duration-700` in `bar-animation.ts`.
+- Replays: give a chart `replayEvery={CHART_REPLAY_MS}` (4000 ms, in `lib/motion.ts`) and its bars
+  shrink and grow again while the chart is on screen, each time in a different order (end → start,
+  middle out, all together with a small bounce, start → end). The values never change. Bars need the
+  `data-bar` attribute. The AI Agent and Features charts on the landing use it; nothing replays with
+  "reduce motion" on.
 
 ## Layout rhythm
 

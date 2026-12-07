@@ -18,6 +18,7 @@ import { UserMessage } from "@/features/agent/components/user-message";
 import { MiniBarChart } from "@/features/dashboard/components/mini-bar-chart";
 import { Stat } from "@/features/dashboard/components/stat";
 import { formatCurrency, formatList, formatNumber, formatPercent } from "@/lib/format";
+import { CHART_REPLAY_MS } from "@/lib/motion";
 
 export function AskApex() {
   const t = useTranslations("AskApex");
@@ -79,6 +80,7 @@ export function AskApex() {
                   <p className="text-caption text-muted-foreground">{t("weeklyOrders")}</p>
                   <MiniBarChart
                     className="mt-3"
+                    replayEvery={CHART_REPLAY_MS}
                     label={`${t("weeklyOrders")}: ${formatList(weeklyOrders.map((n) => formatNumber(n, locale)), locale)}`}
                     bars={weeklyOrders.map((orders, week) => ({
                       key: `week-${week + 1}`,

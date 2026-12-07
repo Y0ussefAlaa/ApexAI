@@ -39,6 +39,15 @@
       "a": "Product A",
       "b": "Product B",
       "c": "Product C"
+    },
+    "account": {
+      "business": "Nile Distribution Co.",
+      "businessInitials": "ND",
+      "user": "Omar Hassan",
+      "userInitials": "OH"
+    },
+    "people": {
+      "ahmed": "Ahmed Fathy"
     }
   },
   "Hero": {
@@ -283,5 +292,205 @@
   "NotFound": {
     "title": "This page doesn’t exist.",
     "backHome": "Back to home"
+  },
+  "Auth": {
+    "backToSite": "Back to site",
+    "legal": "Legal",
+    "orWithEmail": "or with email",
+    "email": "Email",
+    "emailPlaceholder": "you@yourbusiness.com",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signIn": {
+      "metaTitle": "Sign in",
+      "eyebrow": "Sign in",
+      "title": "Welcome Back.",
+      "subtitle": "Sign in to see what changed in your business, and what to do next.",
+      "google": "Continue with Google",
+      "passwordPlaceholder": "Your password",
+      "forgotPassword": "Forgot password?",
+      "remember": "Keep me signed in",
+      "submit": "Sign In",
+      "noAccount": "New to Apex?",
+      "createAccount": "Create an account"
+    },
+    "signUp": {
+      "metaTitle": "Create your account",
+      "eyebrow": "Get started",
+      "title": "Create Your Account.",
+      "subtitle": "Connect your data once, then ask Apex anything about your business.",
+      "google": "Sign up with Google",
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "business": "Business name",
+      "businessPlaceholder": "Your business",
+      "email": "Work email",
+      "passwordPlaceholder": "Create a password",
+      "passwordHint": "At least 8 characters.",
+      "terms": "I agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
+      "submit": "Create Account",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Sign in"
+    }
+  },
+  "App": {
+    "addData": "Add your data",
+    "nav": {
+      "home": "Go to Overview",
+      "menu": "Menu",
+      "workspace": "Workspace",
+      "signOut": "Sign out"
+    },
+    "roles": {
+      "owner": "Owner"
+    },
+    "dashboard": {
+      "title": "Overview",
+      "description": "What changed in your business, and what needs you today.",
+      "empty": {
+        "title": "No data yet",
+        "body": "Add your sales, stock or invoices, and Apex will prepare your first brief here."
+      }
+    },
+    "chat": {
+      "title": "Ask Apex",
+      "description": "Ask anything about your business, in English or Arabic.",
+      "empty": {
+        "title": "Add your data to start asking",
+        "body": "Apex answers from your own numbers, and shows how it got each answer."
+      }
+    },
+    "insights": {
+      "title": "Insights",
+      "description": "What Apex found in your data: problems, opportunities and strengths.",
+      "empty": {
+        "title": "No insights yet",
+        "body": "Apex checks your data and lists what it finds here, with the numbers behind each finding."
+      }
+    },
+    "approvals": {
+      "title": "Approvals",
+      "description": "Actions Apex suggests, waiting for your decision.",
+      "empty": {
+        "title": "Nothing waiting for you",
+        "body": "When Apex suggests an action, like a purchase order or a message to customers, it waits here until you approve or decline it."
+      }
+    },
+    "activity": {
+      "title": "Activity log",
+      "description": "Everything Apex and your team did, and when.",
+      "empty": {
+        "title": "No activity yet",
+        "body": "Every check, suggestion and decision will be recorded here."
+      }
+    },
+    "data": {
+      "title": "Data",
+      "description": "The files Apex reads, and how complete they are.",
+      "empty": {
+        "title": "No files yet",
+        "body": "Add your orders, customers, products and invoices. Apex checks each file before using it."
+      },
+      "types": {
+        "excel": "Excel",
+        "csv": "CSV",
+        "sheets": "Google Sheets"
+      },
+      "tables": {
+        "orders": "Orders",
+        "customers": "Customers",
+        "products": "Products",
+        "invoices": "Invoices",
+        "stock": "Stock"
+      },
+      "rows": "{count, plural, one {{rows} row} other {{rows} rows}}",
+      "sources": {
+        "title": "Connected sources",
+        "count": "{count, plural, one {{count} source} other {{count} sources}}",
+        "updated": "updated {date}",
+        "synced": "synced {date}, {time}",
+        "complete": "{percent} complete",
+        "issues": {
+          "missingPhone": "{count, plural, one {{rows} customer without a phone number} other {{rows} customers without a phone number}}",
+          "repeatedInvoiceNumber": "{count, plural, one {{rows} repeated invoice number} other {{rows} repeated invoice numbers}}"
+        }
+      },
+      "import": {
+        "title": "Add {file}",
+        "sheet": "Sheet “{sheet}”",
+        "columns": "{count, plural, one {{count} column} other {{count} columns}}",
+        "steps": {
+          "label": "Import steps",
+          "upload": "Upload",
+          "sheet": "Pick sheet",
+          "match": "Match columns",
+          "check": "Check & import",
+          "done": "(done)"
+        },
+        "matchIntro": "Apex matched the columns of your file to its own fields.",
+        "matchPending": "One match needs you.",
+        "matchDone": "Every match is confirmed.",
+        "head": {
+          "column": "Your column",
+          "example": "Example",
+          "field": "Apex field",
+          "match": "Match"
+        },
+        "fields": {
+          "orderId": "Order ID",
+          "orderDate": "Order date",
+          "customer": "Customer",
+          "product": "Product",
+          "quantity": "Quantity",
+          "unitPrice": "Unit price",
+          "salesRep": "Sales rep"
+        },
+        "notes": {
+          "dayMonthYear": "day/month/year",
+          "cartons": "in cartons",
+          "usd": "in USD"
+        },
+        "skip": "Don’t import",
+        "status": {
+          "sure": "Matched",
+          "skipped": "Skipped",
+          "confirmed": "Confirmed by you"
+        },
+        "looksLike": "“{value}” looks like {name}",
+        "confirm": "Confirm",
+        "checks": {
+          "title": "{count, plural, one {First check of {rows} row} other {First check of {rows} rows}}",
+          "ready": "{count, plural, one {row ready} other {rows ready}}",
+          "fixed": "fixed for you",
+          "needYou": "need you",
+          "duplicates": "{count, plural, one {duplicate order} other {duplicate orders}}"
+        },
+        "reasons": {
+          "textDates": "dates typed as text",
+          "extraSpaces": "extra spaces",
+          "noCustomer": "no customer name"
+        },
+        "learned": "Apex will remember your words for next time: {terms}.",
+        "term": "“{term}” means {meaning}",
+        "meanings": {
+          "carton": "carton",
+          "customer": "customer",
+          "salesRep": "sales rep"
+        },
+        "submit": "{count, plural, one {Import {rows} row} other {Import {rows} rows}}",
+        "confirmFirst": "Confirm the match that needs you first.",
+        "waiting": "{count, plural, one {The row that needs you waits aside until you fix it.} other {The {rows} rows that need you wait aside until you fix them.}}",
+        "done": "{count, plural, one {{rows} row added to {table}.} other {{rows} rows added to {table}.}}"
+      }
+    },
+    "team": {
+      "title": "Team & roles",
+      "description": "Who uses Apex, and what each person can approve.",
+      "empty": {
+        "title": "Just you for now",
+        "body": "Invite your team and choose what each person can see and approve."
+      }
+    }
   }
 }

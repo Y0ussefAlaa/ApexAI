@@ -139,6 +139,14 @@
   --text-h2-mobile--line-height: 1.05;
   --text-h2-mobile--letter-spacing: -0.0125em;
 
+  --text-display-sm: 3.75rem; /* 60px — auth page titles (sign in, sign up) */
+  --text-display-sm--line-height: 1.05;
+  --text-display-sm--letter-spacing: -0.0116em;
+
+  --text-page-title: 2.25rem; /* 36px — the title at the top of each app page */
+  --text-page-title--line-height: 1.05;
+  --text-page-title--letter-spacing: -0.01em;
+
   --text-number: 2.75rem; /* 44px — 01 / 02 / 03 and "$132,000" */
   --text-number--line-height: 1.2;
   --text-number--letter-spacing: -0.02em;
@@ -187,6 +195,10 @@
   ::selection {
     background: color-mix(in oklab, var(--brand) 40%, transparent);
   }
+  /* While a modal <dialog> is open (the app's phone menu), the page behind it doesn't scroll */
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -211,5 +223,15 @@
     color-mix(in oklab, var(--brand) 28%, transparent),
     color-mix(in oklab, var(--gradient-to) 8%, transparent) 45%,
     transparent 75%
+  );
+}
+
+/* Glow falling from the top of the sign in page's brand panel */
+@utility bg-auth-glow {
+  background-image: radial-gradient(
+    70% 60% at 50% 0%,
+    color-mix(in oklab, var(--brand) 16%, transparent),
+    color-mix(in oklab, var(--gradient-to) 5%, transparent) 50%,
+    transparent 80%
   );
 }

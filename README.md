@@ -39,7 +39,7 @@ messages/            all visible text (en.json + ar.json)
 public/              static files: share images, intro video
 src/app/             routes (thin files)
 src/components/      generic building blocks (button, section, heading…)
-src/features/        product areas: marketing (landing), dashboard, agent
+src/features/        product areas: marketing (landing), auth, app-shell, dashboard, agent
 src/config/          links, section anchors, data sources, video settings
 src/data/            sample numbers used by the landing
 src/i18n/            language setup
@@ -59,7 +59,7 @@ docs/                documentation
 | [Recipes](docs/recipes.md) | Step-by-step: add a section, a page, a component… |
 | [Intro video](docs/video.md) | Where to put it, formats, captions |
 | [Deployment](docs/deployment.md) | Environment variables, Vercel |
-| [Roadmap](docs/roadmap.md) | Next phases (auth, dashboard, chat) and open questions |
+| [Roadmap](docs/roadmap.md) | Next phases (data, overview, chat, approvals…) and open questions |
 | [دليل بالعربي](docs/ar/README.md) | ملخص بالعربي للهيكل والقواعد ومكان الفيديو |
 
 Design source: Figma file **APEX** (frames "Apex Landing — v2 (EN)", "(AR)", "Mobile" and the Components board).

@@ -1,6 +1,7 @@
 /**
  * <RevenueChart> — vertical bars, one per month, value on top and month below.
- * Pure HTML/CSS (no chart library). Bars grow up and values count when it scrolls into view.
+ * Pure HTML/CSS (no chart library). Bars grow up and values count when it scrolls into view;
+ * the bars grow again every `replayEvery` ms if it is set.
  */
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { AnimateOnView } from "@/components/ui/animate-on-view";
@@ -27,9 +28,17 @@ const barTone = {
 
 const BAR_MAX_HEIGHT = 156; // px, from Figma
 
-export function RevenueChart({ label, bars, className }: { label: string; bars: RevenueBar[]; className?: string }) {
+type RevenueChartProps = {
+  label: string;
+  bars: RevenueBar[];
+  /** replay the grow animation this often (ms) while the chart is on screen */
+  replayEvery?: number;
+  className?: string;
+};
+
+export function RevenueChart({ label, bars, replayEvery, className }: RevenueChartProps) {
   return (
-    <AnimateOnView className={className}>
+    <AnimateOnView className={className} replayEvery={replayEvery}>
     <ol aria-label={label} className="relative flex h-[12.8125rem] items-end gap-2 md:gap-3">
       {/* baseline under the bars (25px = gap + month label) */}
       <span aria-hidden className="absolute inset-x-0 bottom-[25px] h-px bg-line/12" />
@@ -38,9 +47,11 @@ export function RevenueChart({ label, bars, className }: { label: string; bars: 
           <span className={cn("text-caption", tone === "highlight" ? "text-foreground" : "text-muted-foreground")}>
             <AnimatedNumber value={value} />
           </span>
+          {/* max-w-12: bars stay 48px wide and centered, however wide the column is */}
           <span
             aria-hidden
-            className={cn("mt-2 w-full rounded-t-2xl", growUp, barTone[tone])}
+            data-bar
+            className={cn("mt-2 w-full max-w-12 rounded-t-2xl", growUp, barTone[tone])}
             style={{ height: `${Math.round(ratio * BAR_MAX_HEIGHT)}px`, transitionDelay: `${index * 80}ms` }}
           />
           <span className="mt-2.5 text-caption text-muted-foreground">{month}</span>

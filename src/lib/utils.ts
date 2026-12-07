@@ -13,7 +13,7 @@ const twMerge = extendTailwindMerge({
     theme: {
       text: [
         "hero", "hero-mobile", "cta", "cta-mobile",
-        "h2", "h2-compact", "h2-mobile", "number",
+        "h2", "h2-compact", "h2-mobile", "display-sm", "page-title", "number",
         "title-lg", "title",
         "body-xl", "body-lg", "body-md", "body",
         "ui", "meta", "caption", "label",
