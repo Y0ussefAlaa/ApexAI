@@ -71,6 +71,10 @@ No business words here (no "revenue", no "product"). Anything in this folder cou
 | `layout/eyebrow.tsx` | Small uppercase label with the purple diamond |
 | `layout/corner-marks.tsx` | The "+" marks at the corners of framed boxes |
 | `layout/language-switcher.tsx` | EN \| AR switch, used by the site header, the auth pages and the app sidebar *(client)* |
+| `layout/theme-menu.tsx` | Theme dropdown (Light / Dark / System) for page headers: the site header and the auth pages *(client)* |
+| `layout/theme-switcher.tsx` | Light \| Dark \| System as three icon buttons, used by the mobile menu and the app sidebar *(client)* |
+| `layout/theme-options.ts` | The three theme choices (icons, chosen-state classes), shared by the two above |
+| `layout/theme-script.tsx` | In the root layout's `<head>`: applies the saved theme before the first paint, keeps System in step with the device *(client)* |
 | `layout/skip-link.tsx` | "Skip to content" link, first in every layout |
 | `layout/page-header.tsx` | `<PageHeader>`: an app page's title (`<h1>`) and the line under it |
 | `ui/empty-state.tsx` | `<EmptyState>`: icon, title, one sentence and an optional next step, for pages with nothing yet |
@@ -178,6 +182,7 @@ All are presentational: they receive ready strings and numbers (0–1 ratios), t
 | `lib/utils.ts` | `cn()` — merges Tailwind classes |
 | `lib/format.ts` | Money, percent, numbers, months, days, times, lists, file names — safe in Arabic |
 | `lib/motion.ts` | Animation helpers: "reduce motion" check, easing, run once on first view |
+| `lib/theme.ts` | Light / dark / system theme: the saved choice, the no-flash `<head>` script, switching, following the device |
 | `lib/public-files.ts` | Server-only: does a file exist in `/public`? (used for the video) |
 | `types/next-intl.d.ts` | Makes `t("…")` keys type-checked |
 | `proxy.ts` | Redirects `/` to the visitor's language (Next 16's name for middleware) |

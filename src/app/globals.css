@@ -10,8 +10,18 @@
 
 @import "tailwindcss";
 
+/* `light:` = the page is showing light mode (for the rare thing tokens can't cover).
+   `pref-*:` = the visitor's choice in the theme switch (light / dark / system), set on <html>
+   before the first paint, so the switch shows the right option with no jump. See lib/theme.ts */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant pref-light (&:where([data-theme-preference="light"] *));
+@custom-variant pref-dark (&:where([data-theme-preference="dark"] *));
+@custom-variant pref-system (&:where([data-theme-preference="system"] *));
+
 /* ------------------------------------------------------------------
    1. Tokens. Names follow shadcn/ui, so its components work as-is.
+   Dark (the default) uses a calm indigo brand, softer than Figma's purple, so it isn't
+   too bright on phones. Light mode keeps the purple (below).
    ------------------------------------------------------------------ */
 :root {
   /* surfaces */
@@ -30,14 +40,14 @@
   --surface-sunken: #0b0c0d; /* darker than the page: inputs, the final CTA box */
 
   /* brand */
-  --primary: #6a5cf5; /* buttons */
+  --primary: #4c55c4; /* buttons */
   --primary-foreground: #ffffff;
-  --brand: #7468ff; /* accents: diamonds, squares, charts */
-  --brand-soft: #b3abff; /* "With Apex" labels, active step number */
-  --brand-foreground: #c9c4ff; /* text on brand-tinted surfaces (hero badge) */
-  --gradient-from: #9b6bff; /* hero headline: from → via (45%) → to */
-  --gradient-via: #7468ff;
-  --gradient-to: #5a80ff;
+  --brand: #5c66cf; /* accents: diamonds, squares, charts */
+  --brand-soft: #a3a9e3; /* "With Apex" labels, active step number */
+  --brand-foreground: #c3c7ef; /* text on brand-tinted surfaces (hero badge) */
+  --gradient-from: #9198e6; /* hero headline: from → via (45%) → to */
+  --gradient-via: #6b74d6;
+  --gradient-to: #5b85c8;
 
   /* status & charts */
   --destructive: #f87171; /* drops, negative numbers */
@@ -56,9 +66,61 @@
   --border: rgb(247 248 248 / 0.08);
   --line: #f7f8f8;
   --input: rgb(247 248 248 / 0.1);
-  --ring: #7468ff;
+  --ring: #5c66cf;
 
   --radius: 0.625rem; /* 10px — buttons, inputs */
+
+  color-scheme: dark; /* native scrollbars, form controls */
+}
+
+/* Light mode: same token names, light values. Turned on by data-theme="light" on <html>
+   (see src/lib/theme.ts). Not in Figma yet: the brand stays Figma's purple,
+   status colors are darker so they stay readable on white. */
+:root[data-theme="light"] {
+  /* surfaces */
+  --background: #f7f7f8;
+  --foreground: #08090a;
+  --card: #ffffff;
+  --card-foreground: #08090a;
+  --popover: #ffffff;
+  --popover-foreground: #08090a;
+  --muted: #ececee;
+  --muted-foreground: #62666d;
+  --secondary: #ececee;
+  --secondary-foreground: #08090a;
+  --accent: #ececee;
+  --accent-foreground: #08090a;
+  --surface-sunken: #efeff1;
+
+  /* brand */
+  --primary: #6a5cf5;
+  --primary-foreground: #ffffff;
+  --brand: #6a5cf5;
+  --brand-soft: #5a4de6;
+  --brand-foreground: #4b3fd1;
+  --gradient-from: #7d4cf0;
+  --gradient-via: #6a5cf5;
+  --gradient-to: #3f6cf0;
+
+  /* status & charts */
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --info: #2563eb;
+  --chart-new: #0284c7;
+
+  /* text */
+  --foreground-secondary: #2a2d32;
+  --foreground-nav: #555a62;
+  --foreground-subtle: #a4a8af;
+
+  /* lines: --line flips to near-black, so border-line/10, bg-line/2 … still work */
+  --border: rgb(8 9 10 / 0.08);
+  --line: #08090a;
+  --input: rgb(8 9 10 / 0.12);
+  --ring: #6a5cf5;
+
+  color-scheme: light;
 }
 
 /* ------------------------------------------------------------------

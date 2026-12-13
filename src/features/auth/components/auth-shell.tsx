@@ -1,6 +1,6 @@
 /**
  * <AuthShell> — the two-column frame of the sign in / sign up pages.
- * Start side: logo, language switch, "Back to site", the form, footer.
+ * Start side: logo, theme + language switches, "Back to site", the form, footer.
  * End side (desktop only): a framed brand panel with a soft purple glow.
  */
 import { useTranslations } from "next-intl";
@@ -8,6 +8,7 @@ import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { CornerMarks } from "@/components/layout/corner-marks";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { ThemeMenu } from "@/components/layout/theme-menu";
 import { legalNav, routes } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
@@ -38,6 +39,7 @@ export function AuthShell({ panel, glow = "top", children }: AuthShellProps) {
             <Logo />
           </Link>
           <div className="flex items-center gap-4">
+            <ThemeMenu />
             <LanguageSwitcher />
             <Link
               href={routes.home}

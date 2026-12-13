@@ -22,6 +22,12 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
+  "ThemeSwitcher": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "LocaleSwitcher": {
     "label": "Language",
     "en": "EN",

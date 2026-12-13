@@ -22,6 +22,12 @@
     "openMenu": "افتح القائمة",
     "closeMenu": "أغلق القائمة"
   },
+  "ThemeSwitcher": {
+    "label": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "حسب الجهاز"
+  },
   "LocaleSwitcher": {
     "label": "اللغة",
     "en": "EN",

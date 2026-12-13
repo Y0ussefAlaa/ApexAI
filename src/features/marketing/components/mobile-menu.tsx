@@ -2,7 +2,7 @@
 
 /**
  * Mobile menu (client component): the ☰ button and the full-screen panel
- * with nav links, language switch and Sign in. Hidden on desktop (lg).
+ * with nav links, language + theme switches and Sign in. Hidden on desktop (lg).
  */
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -12,6 +12,7 @@ import { mainNav, routes } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { ThemeSwitcher } from "@/components/layout/theme-switcher";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -69,7 +70,10 @@ export function MobileMenu() {
             ))}
           </nav>
           <div className="mt-6 flex flex-col gap-3">
-            <LanguageSwitcher className="self-start" />
+            <div className="flex items-center gap-2.5">
+              <LanguageSwitcher />
+              <ThemeSwitcher />
+            </div>
             <Link
               href={routes.signIn}
               onClick={close}
