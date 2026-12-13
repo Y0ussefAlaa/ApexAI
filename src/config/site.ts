@@ -55,6 +55,8 @@ export const isSectionShown = (key: SectionKey) => !hiddenSections.includes(key)
 // `key` = translation key in messages/*.json → "Nav". Links to hidden sections are left out.
 export const mainNav = (
   [
+    { key: "walkthrough", hash: sectionIds.walkthrough },
+    { key: "problem", hash: sectionIds.problem },
     { key: "howItWorks", hash: sectionIds.howItWorks },
     { key: "aiAgent", hash: sectionIds.aiAgent },
     { key: "features", hash: sectionIds.features },

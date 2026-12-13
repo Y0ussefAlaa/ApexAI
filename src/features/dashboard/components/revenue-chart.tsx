@@ -51,7 +51,7 @@ export function RevenueChart({ label, bars, replayEvery, className }: RevenueCha
           <span
             aria-hidden
             data-bar
-            className={cn("mt-2 w-full max-w-12 rounded-t-2xl", growUp, barTone[tone])}
+            className={cn("mt-2 w-full max-w-12 rounded-t-lg", growUp, barTone[tone])}
             style={{ height: `${Math.round(ratio * BAR_MAX_HEIGHT)}px`, transitionDelay: `${index * 80}ms` }}
           />
           <span className="mt-2.5 text-caption text-muted-foreground">{month}</span>

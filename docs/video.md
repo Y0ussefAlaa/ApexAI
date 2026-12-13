@@ -23,7 +23,7 @@ public/
 - It **plays by itself and loops**, with **no controls** (no bar, no volume button).
 - It pauses while it's off screen and continues when the visitor scrolls back.
 - **Sound:** browsers don't allow sound on a video that starts by itself. So it starts muted, and the
-  sound turns on at **50%** the first time the visitor clicks, taps or presses a key anywhere on the page.
+  sound turns on at **80%** the first time the visitor clicks, taps or presses a key anywhere on the page.
   Change the level with `volume` in `src/config/media.ts` (0 = silent, 1 = full).
 - Subtitles in the page language are on by default (if the `.vtt` files exist).
 - Same video for both languages.
