@@ -30,7 +30,7 @@ export function MiniBarChart({ label, bars, replayEvery, className }: MiniBarCha
           <span
             key={key}
             data-bar
-            className={cn("w-8 rounded-t-lg", growUp, tone === "negative" ? "bg-destructive" : "bg-line/25")}
+            className={cn("w-8 rounded-t-md", growUp, tone === "negative" ? "bg-destructive" : "bg-line/25")}
             style={{ height: `${ratio * 100}%`, transitionDelay: `${index * 100}ms` }}
           />
         ))}

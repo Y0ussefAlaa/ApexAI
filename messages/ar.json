@@ -13,12 +13,20 @@
     "primary": "القائمة الرئيسية",
     "home": "الصفحة الرئيسية لـ Apex",
     "skipToContent": "انتقل إلى المحتوى",
+    "walkthrough": "عرض توضيحي",
+    "problem": "لماذا Apex",
     "howItWorks": "كيف يعمل",
     "aiAgent": "الوكيل الذكي",
     "features": "المزايا",
     "faq": "الأسئلة الشائعة",
     "openMenu": "افتح القائمة",
     "closeMenu": "أغلق القائمة"
+  },
+  "ThemeSwitcher": {
+    "label": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "حسب الجهاز"
   },
   "LocaleSwitcher": {
     "label": "اللغة",

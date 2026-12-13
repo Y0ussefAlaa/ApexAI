@@ -1,14 +1,15 @@
 /**
  * <AppSidebar> — what the app sidebar shows, top to bottom: the logo, the business,
  * the daily pages (Overview … Activity log), the workspace pages (Data, Team & roles),
- * the language switch, and the signed-in person with "Sign out".
+ * the language + theme switches, and the signed-in person with "Sign out".
  * <AppShell> renders it twice: in the desktop sidebar and in the phone menu.
- * Server component; only the links (current page) and the language switch run in the browser.
+ * Server component; only the links (current page) and the switches run in the browser.
  */
 import { useTranslations } from "next-intl";
 import { LogOut } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { ThemeSwitcher } from "@/components/layout/theme-switcher";
 import { appNav, routes, workspaceNav } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { appNavIcons } from "./nav-icons";
@@ -69,7 +70,10 @@ export function AppSidebar() {
 
       {/* Pushed to the bottom */}
       <div className="mt-auto flex flex-col gap-4">
-        <LanguageSwitcher className="ms-2.5 self-start" />
+        <div className="ms-2.5 flex items-center gap-2.5">
+          <LanguageSwitcher />
+          <ThemeSwitcher />
+        </div>
         <div className="flex items-center gap-2.5 border-t border-line/6 px-2.5 pt-4">
           <span
             aria-hidden

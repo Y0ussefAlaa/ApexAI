@@ -9,8 +9,8 @@
  * Put the full https:// URL in `src` instead.
  */
 export const introVideo = {
-  /** sound level once it's on: 0 = silent, 1 = full. 0.5 = middle */
-  volume: 0.5,
+  /** sound level once it's on: 0 = silent, 1 = full (0.8 = 80%) */
+  volume: 0.8,
   /** required — MP4 (H.264 video + AAC audio), 16:9, e.g. 1920×1080 */
   src: "/videos/apex-demo.mp4",
   /** optional — picture shown before playing (JPG, same size as the video) */

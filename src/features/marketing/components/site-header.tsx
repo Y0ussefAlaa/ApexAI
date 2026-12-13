@@ -1,6 +1,6 @@
 /**
- * Sticky site header: logo, section links, language switch, Sign in, Get started.
- * Server component; only the language switch and mobile menu run in the browser.
+ * Sticky site header: logo, section links, theme + language switches, Sign in, Get started.
+ * Server component; only the switches and mobile menu run in the browser.
  */
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/brand/logo";
@@ -9,6 +9,7 @@ import { mainNav, routes } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { ThemeMenu } from "@/components/layout/theme-menu";
 import { MobileMenu } from "./mobile-menu";
 
 // Server component. Only the small interactive pieces (language switcher,
@@ -42,6 +43,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <ThemeMenu className="hidden sm:block" />
           <LanguageSwitcher className="hidden sm:flex" />
           <Link
             href={routes.signIn}

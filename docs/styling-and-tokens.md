@@ -15,17 +15,38 @@ Everything lives in `src/app/globals.css`. Values are measured from the Figma fi
 | `text-foreground-secondary` | `#e4e6e8` | readable text inside cards |
 | `text-foreground-nav` | `#a9adb4` | nav links, chips |
 | `text-foreground-subtle` | `#5d626b` | big decorative numbers, inactive marks |
-| `bg-primary` | `#6a5cf5` | buttons |
-| `bg-brand` | `#7468ff` | accents, charts |
-| `text-brand-soft` | `#b3abff` | "With Apex" labels |
-| `text-brand-foreground` | `#c9c4ff` | text on brand-tinted surfaces |
-| `from-gradient-from` → `via-gradient-via` → `to-gradient-to` | `#9b6bff` → `#7468ff` → `#5a80ff` | hero headline |
+| `bg-primary` | `#4c55c4` | buttons |
+| `bg-brand` | `#5c66cf` | accents, charts |
+| `text-brand-soft` | `#a3a9e3` | "With Apex" labels |
+| `text-brand-foreground` | `#c3c7ef` | text on brand-tinted surfaces |
+| `from-gradient-from` → `via-gradient-via` → `to-gradient-to` | `#9198e6` → `#6b74d6` → `#5b85c8` | hero headline |
 | `text-destructive` | `#f87171` | drops, negative numbers |
 | `bg-success` / `bg-warning` / `bg-info` | `#4ade80` / `#fbbf24` / `#60a5fa` | status |
 | `bg-chart-new` | `#38bdf8` | "new customers" in charts |
 
 **Lines:** `line` is solid white, so you choose the opacity: `border-line/6` (section lines),
 `border-line/10` (boxes), `bg-line/2` (very light fill). `border-border` is the 8% default.
+
+## Light mode, dark mode, system
+
+The values above are the dark theme (the default). Its brand is a **calm indigo** (`#4c55c4` buttons),
+chosen over Figma's purple because the purple looked too bright on phones. Light mode keeps
+Figma's purple (`#6a5cf5`). Both use the **same token names**: light values live in
+`:root[data-theme="light"]` in `globals.css` (not in Figma yet). So components need nothing special:
+`bg-card`, `text-foreground`, `border-line/10` switch by themselves (in light mode `line` is near-black).
+
+- The visitor picks **Light / Dark / System**. System follows the device (`prefers-color-scheme`)
+  and changes live when the device switches.
+- Two switches, same choice: `<ThemeMenu>` (one icon button + dropdown) in page headers (site header,
+  sign in / sign up), and `<ThemeSwitcher>` (three icon buttons, like EN | AR) in the mobile menu and
+  the app sidebar.
+- The choice is saved in `localStorage` (`apex-theme`) and applied before the first paint by
+  `<ThemeScript>` in the root layout, which sets `data-theme-preference` (the choice) and
+  `data-theme="light"` (what is shown) on `<html>` (`lib/theme.ts`, `components/layout/theme-script.tsx`).
+- Variants: `light:` = light mode is showing (rare exceptions, e.g. see-through chart bars that look
+  washed out on white: `bg-brand/40 light:bg-brand/55` in `features/dashboard/components/revenue-chart.tsx`);
+  `pref-light:` / `pref-dark:` / `pref-system:` = the visitor's choice (the switches use them, so the
+  chosen option is right before React runs).
 
 ## Type scale
 

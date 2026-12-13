@@ -13,12 +13,20 @@
     "primary": "Main",
     "home": "Apex home",
     "skipToContent": "Skip to content",
+    "walkthrough": "Demo",
+    "problem": "Why Apex",
     "howItWorks": "How It Works",
     "aiAgent": "AI Agent",
     "features": "Features",
     "faq": "FAQ",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
+  },
+  "ThemeSwitcher": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   },
   "LocaleSwitcher": {
     "label": "Language",

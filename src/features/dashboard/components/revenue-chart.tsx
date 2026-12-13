@@ -20,10 +20,12 @@ export type RevenueBar = {
   tone?: "default" | "highlight" | "negative";
 };
 
+// See-through bars look deep on the dark page but washed out on a light one,
+// so light mode uses stronger fills.
 const barTone = {
-  default: "bg-brand/40",
-  highlight: "bg-brand/50",
-  negative: "bg-destructive/35",
+  default: "bg-brand/40 light:bg-brand/55",
+  highlight: "bg-brand/50 light:bg-brand/80",
+  negative: "bg-destructive/35 light:bg-destructive/55",
 };
 
 const BAR_MAX_HEIGHT = 156; // px, from Figma
@@ -51,7 +53,7 @@ export function RevenueChart({ label, bars, replayEvery, className }: RevenueCha
           <span
             aria-hidden
             data-bar
-            className={cn("mt-2 w-full max-w-12 rounded-t-2xl", growUp, barTone[tone])}
+            className={cn("mt-2 w-full max-w-12 rounded-t-lg", growUp, barTone[tone])}
             style={{ height: `${Math.round(ratio * BAR_MAX_HEIGHT)}px`, transitionDelay: `${index * 80}ms` }}
           />
           <span className="mt-2.5 text-caption text-muted-foreground">{month}</span>
