@@ -22,6 +22,7 @@ export function Walkthrough() {
   const locale = useLocale();
 
   const hasVideo = isPublicFileAvailable(introVideo.src);
+  const webm = isPublicFileAvailable(introVideo.webm) ? introVideo.webm : undefined;
   const poster = isPublicFileAvailable(introVideo.poster) ? introVideo.poster : undefined;
   const captions: VideoCaption[] = routing.locales
     .filter((l) => isPublicFileAvailable(introVideo.captions[l]))
@@ -42,6 +43,7 @@ export function Walkthrough() {
           {hasVideo ? (
             <VideoPlayer
               src={introVideo.src}
+              webm={webm}
               poster={poster}
               captions={captions}
               defaultCaption={locale}

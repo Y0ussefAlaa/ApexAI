@@ -18,8 +18,9 @@
   order each time (`replayEvery` on `<AnimateOnView>`, `CHART_REPLAY_MS` in `src/lib/motion.ts`).
 - Added after the design: numbers count up and chart bars grow when scrolled into view;
   the side lines of the page column were removed on request.
-- Intro video: `public/videos/apex-demo.mp4` (not added yet). It autoplays muted, loops, no controls,
-  pauses off screen; sound turns on at 50% on the visitor's first click/tap/key (browsers block autoplay with sound).
+- Intro video: `public/videos/apex-demo.webm` (AV1, small) with `apex-demo.mp4` as fallback, plus a poster.
+  It downloads after the page loads, near the screen (`docs/video.md`). It autoplays muted, loops, no controls,
+  pauses off screen; sound turns on at 80% on the visitor's first click/tap/key (browsers block autoplay with sound).
 - Deployment: GitHub repo `Y0ussefAlaa/ApexAI` (branch `main`) → Vercel (chosen over Netlify).
   Check `git status` / the Vercel dashboard for where this stands. Env var: `NEXT_PUBLIC_SITE_URL`.
 
