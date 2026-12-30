@@ -28,8 +28,8 @@ Open http://localhost:3000. It redirects to `/en`; the Arabic page is `/ar`.
 ## The intro video
 
 Put your video at **`public/videos/apex-demo.mp4`** and refresh. That's it.
-It plays by itself, loops, and has no controls; the sound (50%) turns on at the visitor's first click or tap.
-Optional: `apex-demo-poster.jpg` (cover picture), `apex-demo.en.vtt` / `apex-demo.ar.vtt` (subtitles).
+It plays by itself, loops, and has no controls; the sound (80%) turns on at the visitor's first click or tap.
+Optional: `apex-demo.webm` (smaller version, replace it together with the MP4), `apex-demo-poster.jpg` (cover picture), `apex-demo.en.vtt` / `apex-demo.ar.vtt` (subtitles).
 Details and compression tips: [docs/video.md](docs/video.md).
 
 ## Where things are

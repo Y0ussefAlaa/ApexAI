@@ -32,7 +32,7 @@ Server components render to HTML and send no JavaScript. Only these files run in
 | --- | --- |
 | `components/layout/language-switcher.tsx` | reads the current path |
 | `features/marketing/components/mobile-menu.tsx` | open/close state, Escape key |
-| `components/ui/video-player.tsx` | autoplay/pause on scroll, sound after the first click |
+| `components/ui/video-player.tsx` | loads after the page, autoplay/pause on scroll, sound after the first click |
 | `components/ui/animated-number.tsx` | counts numbers up when they scroll into view |
 | `components/ui/animate-on-view.tsx` | makes chart bars grow when the chart scrolls into view |
 | `components/ui/password-input.tsx` | shows / hides the password |
